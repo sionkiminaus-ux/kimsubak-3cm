@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김수박 3cm 프로젝트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column of ruled sections, like a knit spec sheet; tables scroll inside their own box. */
+:root{
+  --bg:#f6f5f3; --surface:#ffffff; --fg:#1f1d22; --muted:#6b6670; --line:#e2dfe4;
+  --accent:#5b3a6b;        /* aubergine rib sock */
+  --accent-soft:#efe8f2;
+  --ok:#2f6b4a; --ok-soft:#e3f0e8;
+  --warn:#8a5a12; --warn-soft:#f6ecd9;
+  --idea:#3c5a86; --idea-soft:#e4ebf5;
+  --display:"Gowun Batang", "Nanum Myeongjo", serif;
+  --body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17151a; --surface:#1f1c23; --fg:#ece9ef; --muted:#a39daa; --line:#34303a;
+  --accent:#c9a3dc; --accent-soft:#2c2333;
+  --ok:#8fd1ad; --ok-soft:#1d2d24; --warn:#e5bf7a; --warn-soft:#30281a; --idea:#9fbbe6; --idea-soft:#1d2533;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#17151a; --surface:#1f1c23; --fg:#ece9ef; --muted:#a39daa; --line:#34303a;
+  --accent:#c9a3dc; --accent-soft:#2c2333;
+  --ok:#8fd1ad; --ok-soft:#1d2d24; --warn:#e5bf7a; --warn-soft:#30281a; --idea:#9fbbe6; --idea-soft:#1d2533;
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 64px}
+.wrap{max-width:880px;margin:0 auto;display:grid;gap:44px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2}
+h2{font-size:22px}
+h3{font-size:15px;margin:0;font-weight:700}
+p{margin:0;max-width:68ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--fg)}
+.thesis{font-size:17px;color:var(--muted);max-width:60ch}
+.thesis b{color:var(--fg)}
+.rib{height:10px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,var(--accent-soft) 3px 6px)}
+section{display:grid;gap:16px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.c-ok{background:var(--ok-soft);color:var(--ok)}
+.c-warn{background:var(--warn-soft);color:var(--warn)}
+.c-idea{background:var(--idea-soft);color:var(--idea)}
+.c-acc{background:var(--accent-soft);color:var(--accent)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.status div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.status .k{font-size:12px;color:var(--muted)}
+.status .v{font-weight:700}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{display:grid;gap:0;border-left:2px solid var(--accent);margin-left:6px}
+.step{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:10px 0 10px 16px}
+.step .t{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.grid2>div{display:grid;gap:8px;align-content:start;min-width:0}
+ol.ideas{margin:0;padding-left:22px;display:grid;gap:4px}
+ol.ideas li::marker{font-family:var(--mono);color:var(--muted)}
+.script{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.script .row{display:grid;grid-template-columns:76px 120px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.script .row:last-child{border-bottom:0}
+.script .tc{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.script .cam{font-size:12px;color:var(--muted)}
+.script .line{font-weight:500}
+.script .note{font-size:13px;color:var(--muted);margin-top:2px}
+@media (max-width:560px){.script .row{grid-template-columns:1fr}.step{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:8px}
+pre.cap{margin:0;white-space:pre-wrap;font-family:var(--body);font-size:14px}
+.copy{justify-self:start;font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.log{font-size:13px;color:var(--muted)}
+.log li{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">@watermelonkimmm · 퍼스널 브랜딩 보드 · 업데이트 2026-11-27</span>
+  <h1>김수박 3cm 프로젝트</h1>
+  <p class="thesis"><b>옷은 무난하게, 색은 양말에만.</b> 바지 밑단과 신발 사이 3cm를 시그니처로 삼고, 작은 양말·신발 브랜드와 주기적으로 협업한다.</p>
+  <div class="rib" aria-hidden="true"></div>
+  <div class="legend"><span class="chip c-ok">확정</span>사용자가 정함 <span class="chip c-idea">제안</span>AI 제안, 검토 중 <span class="chip c-warn">확인 필요</span>아직 모름</div>
+</header>
+
+<section aria-labelledby="s-status">
+  <div class="sec-head"><h2 id="s-status">지금 상태</h2><span class="eyebrow">요약</span></div>
+  <div class="status">
+    <div><span class="k">시그니처</span><span class="v">컬러 양말 (딥컬러 골지)</span><span class="chip c-ok">확정</span></div>
+    <div><span class="k">포맷</span><span class="v">집·스튜디오 토킹헤드</span><span class="chip c-ok">확정</span></div>
+    <div><span class="k">톤</span><span class="v">김승환식 설명 + 무민서식 친근함</span><span class="chip c-ok">확정</span></div>
+    <div><span class="k">다음 할 일</span><span class="v">1편 촬영 (앉는 순간 다 들킴)</span><span class="chip c-idea">제안</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-why">
+  <div class="sec-head"><h2 id="s-why">왜 양말인가</h2><span class="eyebrow">결정 근거</span></div>
+  <ul class="clean">
+    <li><b>취향 근거</b>: 핀터레스트 outfit 보드 148개 분석. 네이비·블랙·그레이 베이스에 와이드 팬츠, 니트, 페니로퍼. 포인트는 거의 늘 한 곳이고 가장 많은 게 컬러 양말과 발샷.</li>
+    <li><b>현실 근거</b>: 실제로 제일 자주 신는 건 온러닝, 로퍼는 불편함. 신발이 바뀌어도 남는 공통 요소가 양말.</li>
+    <li><b>시장 근거</b>: 무신사 26년 10월 남성 신발 상위는 블랙 더비(킨치 808 1위). 닥마급 아이콘이 국밥화되는 흐름이라 신발로는 차별화가 어려움.</li>
+    <li><b>협업 근거</b>: 양말은 성별 무관, 단가가 낮아 협업 허들이 낮음. 다이브인은 무민서와 2회 협업한 브랜드라 전면 브랜딩에서 제외.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="s-brand">
+  <div class="sec-head"><h2 id="s-brand">브랜드 후보</h2><span class="eyebrow">무신사 u0 좋아요 완료 · 좋아요 수는 2026-11-27 기준</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>브랜드</th><th>역할</th><th>규모 (브랜드 좋아요)</th><th>메모</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.musinsa.com/brand/sockstaz" target="_blank" rel="noopener">삭스타즈</a></td><td>첫 협업 후보</td><td class="num">655</td><td>양말 편집숍 + PB(에첼). 코튼 립 15색. 큐레이션 팩 각.</td><td><span class="chip c-idea">제안</span></td></tr>
+      <tr><td><a href="https://www.musinsa.com/brand/unbday" target="_blank" rel="noopener">언비데이</a></td><td>첫 협업 후보</td><td class="num">747</td><td>골지 프리미엄 14색, 3팩 1.09만원.</td><td><span class="chip c-idea">제안</span></td></tr>
+      <tr><td><a href="https://www.musinsa.com/brand/onru" target="_blank" rel="noopener">온루</a></td><td>신발 협업 후보</td><td class="num">1.4천</td><td>2025년 시작. 홀스레더 컴포트 슈즈, 킨치 협업, 크리에이터 시딩 중(“구두러닝”).</td><td><span class="chip c-idea">제안</span></td></tr>
+      <tr><td><a href="https://www.musinsa.com/brand/superbasic" target="_blank" rel="noopener">슈퍼베이직</a></td><td>색 실험용</td><td class="num">2.4천</td><td>1290 골지 30색 5켤레 1.1만원. 내 색 찾기용.</td><td><span class="chip c-ok">구매 후보</span></td></tr>
+      <tr><td><a href="https://www.musinsa.com/brand/socksappeal" target="_blank" rel="noopener">삭스어필</a></td><td>중기 협업 후보</td><td class="num">6.3천</td><td>시즌 감성 2팩 세트. 패키지형.</td><td><span class="chip c-idea">제안</span></td></tr>
+      <tr><td><a href="https://www.musinsa.com/brand/yarnworks" target="_blank" rel="noopener">얀웍스</a></td><td>무드 최적, 중기 후보</td><td class="num">1.8만</td><td>WORK0 립 36색, 마린 스트라이프, 페어아일. 생각보다 큰 편.</td><td><span class="chip c-idea">제안</span></td></tr>
+      <tr><td>1507 일오공칠</td><td>국밥 · 광고 사례</td><td class="num">남성 양말 2위</td><td>크리에이터 유료 광고 집행 중. 협업보다 광고 루트.</td><td><span class="chip c-warn">확인 필요</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="log">좋아요한 상품: 온루 SCALED LOAFER · RUN-841 · LITE-808, 얀웍스 WORK0 36컬러 · marine 스트라이프, 슈퍼베이직 1290.</p>
+</section>
+
+<section aria-labelledby="s-ref">
+  <div class="sec-head"><h2 id="s-ref">벤치마크 레퍼런스</h2><span class="eyebrow">조회수는 인스타 검색 화면 표시값</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>레퍼런스</th><th>조회</th><th>형식</th><th>가져올 것</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.instagram.com/p/DYEvnQ7zX_F/" target="_blank" rel="noopener">@iamsejong 유니클로 양말</a></td><td class="num">80.9만</td><td>집 토킹헤드 → 발 클로즈업 → 대체품</td><td>가장 가까운 정답 포맷. 불만·공감으로 열고 해결로 닫음.</td></tr>
+      <tr><td><a href="https://www.instagram.com/p/DdYv3cFNf-I/" target="_blank" rel="noopener">@keemseunghwvn 가방 4가지</a></td><td class="num">18.6만</td><td>얼굴 클로즈업 셀카 → 제품 인서트</td><td>이론 → 기준 → 예시. 광고를 티 안 나게 녹임.</td></tr>
+      <tr><td><a href="https://www.instagram.com/p/Dcpgr2DR1rM/" target="_blank" rel="noopener">@moo_min_seo_ 다이브인 바지</a></td><td class="num">193.6만</td><td>큰 훅 문구 + 거울 셀카·야외 착장</td><td>친근함은 캡션에서. 체형·추구미별로 골라 줌.</td></tr>
+      <tr><td><a href="https://www.instagram.com/p/DYhCyLozvkG/" target="_blank" rel="noopener">@ssunnyday__ 양말 5색</a></td><td class="num">12만</td><td>바지 위 양말 플랫레이 + 발 클로즈업</td><td>색별 공식. 이미 양말 협업(애프터프레이) 출시.</td></tr>
+      <tr><td><a href="https://www.instagram.com/p/DeeO58_S_i3/" target="_blank" rel="noopener">@ss.myway 아이템 다이어리</a></td><td class="num">15.2만</td><td>번호 시리즈 + 댓글 DM 유도</td><td>시리즈 번호와 DM 장치.</td></tr>
+      <tr><td><a href="https://www.instagram.com/p/DeB8Y2HTdFx/" target="_blank" rel="noopener">@_hofashion 니트 광고</a></td><td class="num">205.1만</td><td>스튜디오에서 들고 설명 → 착용</td><td>광고도 터질 수 있음. 키·몸무게·사이즈를 캡션에.</td></tr>
+      <tr><td><a href="https://www.instagram.com/p/DcBD8KTh807/" target="_blank" rel="noopener">@downithemost × 1507</a></td><td class="num">9만</td><td>유료 광고 릴스</td><td>양말 브랜드가 크리에이터 광고를 집행한다는 근거.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s-format">
+  <div class="sec-head"><h2 id="s-format">포맷 틀</h2><span class="chip c-idea">제안</span></div>
+  <p>시리즈 컨셉: <b>고수는 안 보이는 데서 갈린다.</b> 한 편 40~60초.</p>
+  <div class="steps">
+    <div class="step"><span class="t">0–3초</span><div><h3>훅</h3><p>얼굴 클로즈업으로 손해·실수를 바로 찌른다.</p></div></div>
+    <div class="step"><span class="t">3–15초</span><div><h3>기준 하나</h3><p>김승환식. 이유를 하나만, 초등학생도 알아듣게.</p></div></div>
+    <div class="step"><span class="t">15–40초</span><div><h3>예시</h3><p>발 인서트로 망한 예 → 고친 예.</p></div></div>
+    <div class="step"><span class="t">40–50초</span><div><h3>한 끗</h3><p>외울 수 있는 공식 한 줄.</p></div></div>
+    <div class="step"><span class="t">50초~</span><div><h3>친근한 마무리</h3><p>무민서식. 정보는 캡션으로 넘기고 다음 편을 예고.</p></div></div>
+  </div>
+  <div class="grid2">
+    <div><h3>촬영 세팅</h3><ul class="clean">
+      <li>장소 한 곳 고정 (집 또는 스튜디오). 같은 배경·구도 반복.</li>
+      <li>카메라 A: 얼굴 클로즈업. 카메라 B: 바닥 탑다운·로우앵글 발.</li>
+      <li>바닥은 텍스처 있는 러그나 테라조.</li>
+    </ul></div>
+    <div><h3>화면 문구 규칙</h3><ul class="clean">
+      <li>상단 POV 박스 한 줄 + 말자막만.</li>
+      <li>아이템명 카드, 좌측 3단 마무리 금지.</li>
+      <li>브랜드·색·가격·사이즈는 전부 캡션.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-ep1">
+  <div class="sec-head"><h2 id="s-ep1">1편 대본 · 앉는 순간 다 들킴</h2><span class="chip c-idea">초안</span></div>
+  <div class="grid2">
+    <div><span class="eyebrow">커버 훅 (첫 1.25초)</span><p><b>앉는 순간 다 들킴</b></p></div>
+    <div><span class="eyebrow">상단 POV 한 줄</span><p><b>POV: 데이트룩 다 맞췄는데 여기서 깎아먹음</b></p></div>
+  </div>
+  <div class="script" role="table" aria-label="1편 대본">
+    <div class="row" role="row"><span class="tc">0:00</span><span class="cam">A 얼굴 → B 앉는 발</span><div><p class="line">“썸녀랑 카페 가서 앉는 순간, 옷 다 맞춰 입은 남자들이 여기서 다 깎아먹어요.”</p><p class="note">“여기서”에 맞춰 의자에 앉으며 바지가 올라가는 로우앵글 컷.</p></div></div>
+    <div class="row" role="row"><span class="tc">0:04</span><span class="cam">A 얼굴</span><div><p class="line">“서 있을 땐 안 보여요. 근데 앉으면 바지가 올라가면서 딱 3cm가 보여요. 테이블 건너편에선 생각보다 잘 보여요.”</p></div></div>
+    <div class="row" role="row"><span class="tc">0:12</span><span class="cam">B 발 인서트 ×3</span><div><p class="line">“흔한 실수 세 개. 발목 양말이라 맨살 보이는 거. 헐렁해서 주름 잡힌 거. 슬랙스에 운동용 흰 양말.”</p><p class="note">한 실수당 1.5초 컷. 손으로 주름 잡힌 부분을 살짝 집어 보여 줌.</p></div></div>
+    <div class="row" role="row"><span class="tc">0:24</span><span class="cam">A 얼굴 → B 고친 발</span><div><p class="line">“고수는 이렇게 해요. 바지가 무채색이면, 양말은 딥컬러 하나만.”</p><p class="note">같은 바지·같은 신발에 가지색 골지로 교체. 앉는 동작 반복.</p></div></div>
+    <div class="row" role="row"><span class="tc">0:34</span><span class="cam">B 디테일</span><div><p class="line">“색은 진하게, 질감은 골지. 그럼 무난한데 신경 쓴 사람이 돼요.”</p><p class="note">골지 결이 보이게 매크로 컷. 온러닝 버전 1컷 추가.</p></div></div>
+    <div class="row" role="row"><span class="tc">0:42</span><span class="cam">A 얼굴</span><div><p class="line">“옷 바꾸는 데 10만 원 쓰기 전에, 양말부터 바꿔 보세요. 만 원이면 돼요.”</p></div></div>
+    <div class="row" role="row"><span class="tc">0:48</span><span class="cam">A 얼굴 (웃으며)</span><div><p class="line">“제가 신은 거 캡션에 다 적어 둘게요. 다음엔 무채색 코디에 맞는 양말 색 공식 알려 드릴게요.”</p><p class="note">마지막 컷은 발샷으로 끝 (시리즈 고정 장치).</p></div></div>
+  </div>
+
+  <div class="grid2">
+    <div><h3>컷 리스트</h3><ul class="clean">
+      <li>A: 정면 얼굴 클로즈업 대사 전체 2테이크</li>
+      <li>B: 의자에 앉는 동작 로우앵글 (실패 양말 / 고친 양말 각 1회)</li>
+      <li>B: 실수 3종 클로즈업 (발목·헐렁·흰 운동양말)</li>
+      <li>B: 골지 결 매크로, 손으로 양말 당기는 디테일</li>
+      <li>B: 온러닝 + 딥컬러 버전 1컷</li>
+      <li>B: 러그 위 양말 3켤레 플랫레이 (캡션·커버 후보)</li>
+      <li>엔딩 발샷 탑다운</li>
+    </ul></div>
+    <div><h3>준비물</h3><ul class="clean">
+      <li>무채색 슬랙스, 블랙 신발(구두 또는 더비), 온러닝</li>
+      <li>발목 양말, 헐렁한 흰 양말, 운동용 흰 크루</li>
+      <li>딥컬러 골지: 가지·버건디·포레스트 중 2~3켤레</li>
+      <li>의자, 작은 테이블, 텍스처 러그</li>
+    </ul></div>
+  </div>
+
+  <div class="box">
+    <span class="eyebrow">캡션 초안</span>
+    <pre class="cap" id="cap1">앉는 순간 제일 먼저 들키는 곳, 양말이에요.
+
+옷은 다 맞춰 입고 여기서 깎아먹는 경우가 진짜 많아요.
+바지가 무채색이면 양말은 딥컬러 하나만. 이것만 기억하면 돼요.
+
+오늘 신은 것
+· 양말: [브랜드 / 색 / 가격]
+· 바지: [브랜드 / 색 / 사이즈]
+· 신발: [브랜드 / 사이즈]
+· 키/몸무게: [ ]cm / [ ]kg
+
+흔한 실수 3개
+1. 발목 양말 → 맨살 보임
+2. 헐렁한 양말 → 주름
+3. 슬랙스 + 운동용 흰 양말
+
+댓글에 '양말' 남겨 주시면 무채색 코디별 양말 색 조합표 보내드릴게요.
+
+#남자코디 #양말코디 #데이트룩</pre>
+    <button class="copy" type="button" data-target="cap1">캡션 복사</button>
+  </div>
+  <p class="log">제목 후보: 앉는 순간 다 들킴 · 데이트룩 여기서 깎아먹는 남자들 · 썸녀 앞에서 앉기 전에 확인할 것</p>
+</section>
+
+<section aria-labelledby="s-ideas">
+  <div class="sec-head"><h2 id="s-ideas">아이디어 뱅크</h2><span class="chip c-idea">제안</span></div>
+  <div class="grid2">
+    <div><h3>고수 디테일</h3><ol class="ideas">
+      <li>옷 잘 입는 남자는 앉았을 때 티가 난다</li>
+      <li>무채색 코디가 심심한 진짜 이유</li>
+      <li>양말 색은 바지가 아니라 니트를 따라가라</li>
+      <li>흰 양말 신어도 되는 날, 안 되는 날</li>
+      <li>골지 vs 민무늬, 고수처럼 보이는 쪽</li>
+      <li>발목 양말 신는 순간 무너지는 이유</li>
+      <li>온러닝 신고 핀터맛 내는 법</li>
+    </ol></div>
+    <div><h3>연애·썸</h3><ol class="ideas" start="8">
+      <li>썸녀랑 카페 가면 앉자마자 보이는 곳 <span class="chip c-acc">1편</span></li>
+      <li>여자친구 집 처음 갈 때 신발 벗는 순간</li>
+      <li>데이트룩 다 맞췄는데 여기서 깎아먹는 남자들</li>
+      <li>소개팅에 신으면 안 되는 양말 3가지</li>
+      <li>선물받은 양말로 고수 되는 법</li>
+    </ol></div>
+    <div><h3>공감·저격</h3><ol class="ideas" start="13">
+      <li>3,900원 양말 사지 마세요</li>
+      <li>까시래기 생기는 양말 vs 안 생기는 양말</li>
+      <li>양말 10켤레 1만원, 진짜 싼 걸까</li>
+    </ol></div>
+    <div><h3>실험·서사</h3><ol class="ideas" start="16">
+      <li>같은 옷, 양말만 5색 바꿔 봄 (지인 반응)</li>
+      <li>1만원 30색 골지로 내 색 찾기</li>
+      <li>양말 하나 바꾸고 회사에서 들은 말</li>
+      <li>나는 왜 양말을 시그니처로 정했나</li>
+      <li>양말 브랜드에 직접 DM 보내 봄</li>
+    </ol></div>
+  </div>
+  <p>추천 순서: <b>8 → 2 → 13</b> (넓은 모수 훅 → 시리즈 정체성 → 공감·저격)</p>
+</section>
+
+<section aria-labelledby="s-road">
+  <div class="sec-head"><h2 id="s-road">협업 로드맵</h2><span class="chip c-idea">제안</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>시기</th><th>할 일</th><th>기준</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2026-12</td><td>자비로 구매해서 6~8편 쌓기 (슈퍼베이직 30색 → 내 색 3개)</td><td>“양말 어디 거예요” 댓글 비율, 저장 수</td></tr>
+      <tr><td class="num">2027-01</td><td>성과 캡처 들고 삭스타즈·언비데이·삭스어필에 DM</td><td>작은 브랜드부터</td></tr>
+      <tr><td class="num">2027 봄</td><td>온루 신발 + 양말 조합 콘텐츠</td><td>온루 시딩 접점 활용</td></tr>
+      <tr><td class="num">목표</td><td>김수박 시즌 컬러팩 (3색) 기획 상품</td><td>얀웍스급 브랜드와</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s-todo">
+  <div class="sec-head"><h2 id="s-todo">확인 필요</h2><span class="chip c-warn">미확인</span></div>
+  <ul class="clean">
+    <li>레퍼런스 대사 전체 받아쓰기 (현재 캡션·화면 일부만 확인)</li>
+    <li>레퍼런스 계정 평소 조회 대비 배수 (오픈퍼널 지표 조회가 로그인 문제로 중단)</li>
+    <li>작은 브랜드들의 협업 조건과 인스타 규모</li>
+    <li>온루 로퍼 실제 착화감</li>
+    <li>시리즈 이름 “3cm”와 화면 문구 스타일은 시안 확인 후 확정</li>
+    <li>지인·여자친구 등장 편은 공개 범위 먼저 정하기</li>
+  </ul>
+</section>
+
+<section aria-labelledby="s-log">
+  <div class="sec-head"><h2 id="s-log">변경 기록</h2></div>
+  <ul class="clean log">
+    <li>2026-11-27 · 보드 생성. 방향·브랜드·레퍼런스·포맷·1편 대본 정리.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.dataset.target);
+    var done = function(){ btn.textContent = '복사됨'; setTimeout(function(){ btn.textContent = '캡션 복사'; }, 1500); };
+    var fallback = function(){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = '선택됨, 복사하세요'; };
+    try { navigator.clipboard.writeText(el.innerText).then(done, fallback); } catch(e){ fallback(); }
+  });
+});
+</script>
+</body>
+</html>
