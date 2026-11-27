@@ -273,6 +273,98 @@ pre.cap{margin:0;white-space:pre-wrap;font-family:var(--body);font-size:14px}
   <p>추천 순서: <b>8 → 2 → 13</b> (넓은 모수 훅 → 시리즈 정체성 → 공감·저격)</p>
 </section>
 
+<section aria-labelledby="s-data">
+  <div class="sec-head"><h2 id="s-data">시그니처 아이템 데이터 분석</h2><span class="eyebrow">릴스 164개 · 2026-11-27 수집</span></div>
+  <p>남성 패션 계정 6곳(iamsejong, 김승환, 무민서, ssunnyday, ss.myway, 호패션)의 최근 릴스 141개와 김수박 최근 릴스 23개. 각 릴스 조회를 <b>그 계정 조회 중앙값</b>으로 나눈 배수로 비교했어요. 2배 이상은 잘 된 편, 5배 이상은 터진 편이에요.</p>
+  <div class="grid2">
+    <div><h3>아이템별 (6개 계정)</h3>
+      <div class="tbl"><table style="min-width:0">
+        <thead><tr><th>아이템</th><th>릴스</th><th>중앙 배수</th><th>2배+</th><th>5배+</th></tr></thead>
+        <tbody>
+          <tr><td>양말</td><td class="num">7</td><td class="num">4.35</td><td class="num">57%</td><td class="num">28%</td></tr>
+          <tr><td>신발</td><td class="num">16</td><td class="num">1.27</td><td class="num">37%</td><td class="num">25%</td></tr>
+          <tr><td>상의</td><td class="num">39</td><td class="num">0.97</td><td class="num">25%</td><td class="num">10%</td></tr>
+          <tr><td>바지</td><td class="num">33</td><td class="num">1.00</td><td class="num">21%</td><td class="num">3%</td></tr>
+          <tr><td>아우터</td><td class="num">47</td><td class="num">0.98</td><td class="num">17%</td><td class="num">2%</td></tr>
+          <tr><td>가방·모자·향·액세서리</td><td class="num">18</td><td class="num">≤1.12</td><td class="num">≤25%</td><td class="num">0%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div><h3>앵글별 (6개 계정, 5배+ 비율)</h3>
+      <div class="tbl"><table style="min-width:0">
+        <thead><tr><th>앵글</th><th>해당</th><th>비해당</th></tr></thead>
+        <tbody>
+          <tr><td>SPA·가성비·“~맛”</td><td class="num">33% (n=9)</td><td class="num">4%</td></tr>
+          <tr><td>장기착용·검증·기준</td><td class="num">10% (n=30)</td><td class="num">5%</td></tr>
+          <tr><td>시리즈 번호</td><td class="num">0% (n=25)</td><td class="num">7%</td></tr>
+          <tr><td>광고</td><td class="num">2% (n=45)</td><td class="num">8%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="box">
+    <h3>김수박 본인 계정 (릴스 23개, 조회 중앙값 약 4,700)</h3>
+    <ul class="clean">
+      <li>터진 5편이 전부 <b>“비싼 맛을 SPA 가격에”</b> 앵글: 갓성비 나일론 자켓 27.5만 · 자라 르메르맛 바지 27.5만 · 자라 가기 전에 20.5만 · 디올 디자이너 니트가 5만원 12.5만 · 바지 둘 중 7.8만</li>
+      <li>나머지 18편은 대부분 0.6~1.8배. 광고 편 8개 중 5배 넘은 건 1개.</li>
+      <li>업계에서도 같은 패턴: iamsejong “유니클로 반팔 2년 입어봤더니” 12배, 무민서 “유니클로 에어리즘” 9.7배.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>결론 <span class="chip c-idea">제안</span></h3>
+    <ul class="clean">
+      <li><b>성장을 가장 크게 움직이는 건 아이템보다 앵글</b>이에요. 김수박이 이미 검증한 엔진은 “비싼 맛을 현실 가격에”.</li>
+      <li><b>아이템 중에선 양말과 신발</b>이 확실히 위예요. 둘 다 5배+ 비율이 25% 이상이고, 나머지는 10% 이하.</li>
+      <li>양말은 표본이 7개로 작고, 터진 건 “필승 조합 저장” 같은 공식형이었어요. 같은 계정의 그냥 양말 소개는 1배 안팎.</li>
+      <li>신발은 iamsejong 온러닝 릴스가 500만(19배). 실제로 매일 신는 온러닝이 들어갈 자리가 있어요.</li>
+      <li>정리: <b>양말 = 화면 시그니처(발샷), 신발 = 같은 프레임 안 보조, 앵글 = “~맛을 만원대로”</b>. 예: “폴로맛 양말 만원에 찾음”, “온러닝 신고 핀터맛 내는 양말”.</li>
+      <li>토킹헤드는 아직 김수박 계정에서 검증 안 된 형식이에요. 터진 5편은 전부 착장·쇼핑 POV 형식.</li>
+    </ul>
+  </div>
+  <p class="log">한계: 계정당 최근 24개 안팎만 봤어요. 아이템 분류는 캡션 키워드로 했고 캡션 수집에 댓글 일부가 섞여 분류가 조금 부정확할 수 있어요. 배수는 같은 계정 안 상대값이라 계정 간 규모 차이는 지워져 있어요.</p>
+</section>
+
+<section aria-labelledby="s-expand">
+  <div class="sec-head"><h2 id="s-expand">디테일 확장 주제</h2><span class="chip c-idea">제안</span></div>
+  <p>양말 하나로는 20편쯤에서 반복이 와요. 시리즈 컨셉 “고수는 안 보이는 데서 갈린다” 안에서 넓혀요. 순서는 위 데이터 기준이에요.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>우선</th><th>주제</th><th>근거</th><th>예시 훅</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>신발 (온러닝 중심)</td><td>신발 5배+ 25%, 온러닝 릴스 19배</td><td>온러닝 신고 단정해 보이는 법</td></tr>
+      <tr><td>2</td><td>기본 이너 검증</td><td>유니클로 반팔·에어리즘 9~12배</td><td>니트 밑에 비치는 이너, 이거 하나로 끝</td></tr>
+      <tr><td>3</td><td>바지 기장·밑단</td><td>바지 자체는 평범, 김수박 바지 편은 강함</td><td>바지 1cm가 핏을 망치는 이유</td></tr>
+      <tr><td>4</td><td>셔츠 깃·소매 레이어드</td><td>핀터 보드 반복 요소</td><td>니트 위로 셔츠 깃 꺼내는 공식</td></tr>
+      <tr><td>5</td><td>벨트·시계·향</td><td>데이터상 약함 (0~1배)</td><td>가끔 섞는 용도로만</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s-test">
+  <div class="sec-head"><h2 id="s-test">검증 기준</h2><span class="chip c-idea">제안</span></div>
+  <div class="grid2">
+    <div><h3>첫 6편 구성</h3><ul class="clean">
+      <li>양말 × 토킹헤드 2편 (1편 「앉는 순간 다 들킴」 포함)</li>
+      <li>양말 × “~맛” 기존 POV 형식 2편</li>
+      <li>디테일 확장 (신발·이너) 2편</li>
+      <li>광고 편은 테스트 기간에 넣지 않기</li>
+    </ul></div>
+    <div><h3>판단 기준 (김수박 조회 중앙값 약 4,700 기준)</h3><ul class="clean">
+      <li><b>성공 신호</b>: 1만 회 이상 (2배+)</li>
+      <li><b>히트</b>: 4.7만 회 이상 (10배+)</li>
+      <li>같이 볼 것: 저장 수, “어디 거예요” 댓글 비율, 팔로우 증가</li>
+    </ul></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>6편 결과</th><th>다음 행동</th></tr></thead>
+    <tbody>
+      <tr><td>양말 편이 확장 편보다 확실히 높음</td><td>양말 비중을 올리고 협업 DM 시작</td></tr>
+      <tr><td>비슷함</td><td>“디테일 고수”로 넓히고 양말은 발샷 장치로만 유지</td></tr>
+      <tr><td>토킹헤드 편만 낮음</td><td>형식을 기존 POV로 되돌리고 주제만 유지</td></tr>
+      <tr><td>전부 중앙값 아래</td><td>“~맛을 만원대로” 앵글로 복귀, 양말은 소품으로</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <section aria-labelledby="s-road">
   <div class="sec-head"><h2 id="s-road">협업 로드맵</h2><span class="chip c-idea">제안</span></div>
   <div class="tbl"><table>
@@ -290,7 +382,7 @@ pre.cap{margin:0;white-space:pre-wrap;font-family:var(--body);font-size:14px}
   <div class="sec-head"><h2 id="s-todo">확인 필요</h2><span class="chip c-warn">미확인</span></div>
   <ul class="clean">
     <li>레퍼런스 대사 전체 받아쓰기 (현재 캡션·화면 일부만 확인)</li>
-    <li>레퍼런스 계정 평소 조회 대비 배수 (오픈퍼널 지표 조회가 로그인 문제로 중단)</li>
+    <li>양말 주제 릴스 표본이 7개뿐. 테스트 6편 결과로 다시 판단</li>
     <li>작은 브랜드들의 협업 조건과 인스타 규모</li>
     <li>온루 로퍼 실제 착화감</li>
     <li>시리즈 이름 “3cm”와 화면 문구 스타일은 시안 확인 후 확정</li>
@@ -301,6 +393,7 @@ pre.cap{margin:0;white-space:pre-wrap;font-family:var(--body);font-size:14px}
 <section aria-labelledby="s-log">
   <div class="sec-head"><h2 id="s-log">변경 기록</h2></div>
   <ul class="clean log">
+    <li>2026-11-27 · 릴스 164개 데이터 분석, 디테일 확장 주제, 검증 기준 추가.</li>
     <li>2026-11-27 · 보드 생성. 방향·브랜드·레퍼런스·포맷·1편 대본 정리.</li>
   </ul>
 </section>
